@@ -1,32 +1,39 @@
 let box = document.querySelectorAll(".box");
 let reset = document.querySelector(".reset");
-let newGame = document.querySelector("#new-btn");
+
 let msg = document.querySelector("#msg");
 let msgContainer = document.querySelector(".msg-container");
 
 let turn0 = true;
+let winner = false;
+let count = 0;
 
 let winTurn = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
 
 box.forEach((box)=>{
     box.addEventListener(("click"), ()=>{
+
+        
         if (turn0){
             box.innerText = "O";
-            box.style.color = "red";
+            box.classList.add("o");
             turn0 = false;
         }else{
             box.innerText = "X";
-            box.style.color = "blue";
+            box.classList.add("x");
             turn0 = true;
         }
         box.disabled = true;
+        count++;
         checkWin();
 
     });
 });
 
 const resetGame = () =>{
-    turn0 =true;
+    turn0 = true;
+    count = 0;
+    winner = false;
     enableBoxes();
     msgContainer.classList.add("hide");
 }
@@ -40,14 +47,22 @@ const checkWin =() => {
         if( pos1Val != "" && pos2Val != "" && pos3Val != ""){
             if(pos1Val === pos2Val && pos2Val === pos3Val){
                 disableBoxes();
-                showWinner(pos1Val);
-                
-            }
-        }}
+                showWinner(winner = pos1Val);   
+            } 
+        } 
+    }
+    if (count ===9 && !winner){
+        Draw();
+    }
 };
 
+const Draw = () => {
+    msg.innerText = `It's a Draw! 🤝`;
+    msgContainer.classList.remove("hide");
+}
+
 const showWinner = (winner) => {
-    msg.innerText = `Congratulations! Winner is ${winner}`;
+    msg.innerText = `Player ${winner} Wins! 🎉`;
     msgContainer.classList.remove("hide");
 }
 const disableBoxes = ()=> {
@@ -62,6 +77,6 @@ const enableBoxes = ()=> {
     }
 }
 
-newGame.addEventListener(("click"), resetGame); 
+ 
 reset.addEventListener(("click"), resetGame);
 
